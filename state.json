@@ -1,6 +1,10 @@
 {
-  "last_written": "2026-11-29T10:01:01.223987+00:00",
+  "last_written": "2026-11-29T11:01:01.487225+00:00",
   "seen": {
+    "05ef836d7dd90bbe": {
+      "first_seen": "2026-11-29T11:01:01.487225+00:00",
+      "title": "Yellow warning of rain affecting Wales"
+    },
     "14b8ea47a57f789c": {
       "first_seen": "2026-11-28T12:01:01.674062+00:00",
       "title": "Yellow warning of rain affecting Highlands & Eilean Siar"
@@ -13,9 +17,13 @@
       "first_seen": "2026-11-28T12:01:01.674062+00:00",
       "title": "Yellow warning of rain affecting Grampian"
     },
-    "8dc551ee11a50d9f": {
-      "first_seen": "2026-11-28T11:01:00.782371+00:00",
-      "title": "Yellow warning of rain affecting Wales"
+    "616835bc1e54ff12": {
+      "first_seen": "2026-11-29T11:01:01.487225+00:00",
+      "title": "Yellow warning of rain affecting Yorkshire & Humber"
+    },
+    "6f0826a5be113606": {
+      "first_seen": "2026-11-29T11:01:01.487225+00:00",
+      "title": "Yellow warning of rain affecting South West England"
     },
     "a0f6305cebb167c3": {
       "first_seen": "2026-11-28T12:01:01.674062+00:00",
