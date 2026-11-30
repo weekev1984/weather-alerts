@@ -1,5 +1,5 @@
 {
-  "last_written": "2026-11-29T11:01:01.487225+00:00",
+  "last_written": "2026-11-30T11:01:00.203151+00:00",
   "seen": {
     "05ef836d7dd90bbe": {
       "first_seen": "2026-11-29T11:01:01.487225+00:00",
@@ -21,8 +21,8 @@
       "first_seen": "2026-11-29T11:01:01.487225+00:00",
       "title": "Yellow warning of rain affecting Yorkshire & Humber"
     },
-    "6f0826a5be113606": {
-      "first_seen": "2026-11-29T11:01:01.487225+00:00",
+    "6cca388516d41087": {
+      "first_seen": "2026-11-30T11:01:00.203151+00:00",
       "title": "Yellow warning of rain affecting South West England"
     },
     "a0f6305cebb167c3": {
@@ -36,6 +36,10 @@
     "e4543826e2fc43ee": {
       "first_seen": "2026-11-29T10:01:01.223987+00:00",
       "title": "Yellow warning of rain affecting North West England"
+    },
+    "f410ca16b7faafbd": {
+      "first_seen": "2026-11-30T11:01:00.203151+00:00",
+      "title": "Amber warning of rain affecting Wales"
     }
   }
 }
