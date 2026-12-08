@@ -2,7 +2,7 @@ name: Trial run
 
 # Checks every site and writes trial_report.md (sites reached, and every
 # matching advert with its link). Sends no notifications and doesn't touch
-# state.json. Runs when this file changes, or by hand from the Actions tab.
+# state.json. Runs when this file changes, or by hand from the Actions tab. (run 2)
 on:
   push:
     paths: [".github/workflows/trial-run.yml"]

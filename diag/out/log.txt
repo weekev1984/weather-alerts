@@ -1,9 +1,0 @@
-curl_cffi available: True
-rm_find_loc [cffi] HTTP 200 len=305352 final=https://www.rightmove.co.uk/property-to-rent/find.html?locationIdentifier=REGION%5E21128&maxPrice=800&radius=0.0&sortType=6&includeLetAgreed=false
-rm_find_loc [plain] ERROR HTTP Error 403: Forbidden
-rm_api [cffi] HTTP 200 len=157876 final=https://www.rightmove.co.uk/api/_search?locationIdentifier=REGION%5E21128&channel=RENT&maxPrice=800&index=0&numberOfPropertiesPerPage=24&radius=0.0&sortType=6&includeLetAgreed=false&viewType=LIST&currencyCode=GBP&isFetching=false
-rm_api [plain] ERROR HTTP Error 403: Forbidden
-rm_detail [cffi] HTTP 410 len=373568 final=https://www.rightmove.co.uk/properties/89338560
-rm_detail [plain] ERROR HTTP Error 403: Forbidden
-lw_detail [cffi] HTTP 200 len=80210 final=https://www.lettingweb.com/property-view/fife/kirkcaldy-central/ky2/nw4pnj
-lw_detail [plain] HTTP 200 len=80254 final=https://www.lettingweb.com/property-view/fife/kirkcaldy-central/ky2/nw4pnj

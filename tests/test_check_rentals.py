@@ -49,6 +49,27 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(weekly["price"], 650)
         self.assertEqual(weekly["available"], "1 September 2027")
 
+    def test_rightmove_lookup_xml_and_json(self):
+        xml = ("<TypeaheadDTO><matches><matches><id>21128</id><type>REGION</type><displayName>Rosyth, Dunfermline, Fife"
+               "</displayName><highlighting>x</highlighting></matches><matches><id>7799</id><type>STATION</type>"
+               "<displayName>Rosyth Station</displayName></matches></matches></TypeaheadDTO>")
+        self.assertEqual(cr.rightmove_location("Rosyth", fetcher=lambda u: xml), "REGION^21128")
+        js = '{"matches":[{"id":"99","type":"REGION","displayName":"South Queensferry, Edinburgh"}]}'
+        self.assertEqual(cr.rightmove_location("South Queensferry", fetcher=lambda u: js), "REGION^99")
+
+    def test_filters(self):
+        self.assertFalse(cr.is_home("Kingsgate Centre, Dunfermline KY12 Parking to rent"))
+        self.assertFalse(cr.is_home("Whitequarries Industrial Estate Land to rent"))
+        self.assertTrue(cr.is_home("Mcgrigor Road, Rosyth, KY11 2 bed flat to rent"))
+        info = cr.parse_listing("<title>Guildhall Street, Fife KY12 2 bed flat</title><p>near Rosyth</p>£800 pcm")
+        self.assertFalse(cr.mentions_town(info, "https://www.onthemarket.com/details/1", ["Rosyth"]))
+        self.assertTrue(cr.mentions_town(cr.parse_listing("<title>Room</title>"),
+                                         "https://www.spareroom.co.uk/flatshare/fife/inverkeithing/1", ["Inverkeithing"]))
+        self.assertEqual(cr.parse_listing("<title>Room</title> £650pm")["price"], 650)
+        lw = cr.extract_listing_links('<a href="/property-view/fife/rosyth/ky11/nw4pnj#x">a</a>',
+                                      "https://www.lettingweb.com/flats-to-rent/rosyth", "lettingweb")
+        self.assertEqual(cr.listing_id(lw[0]), "lettingweb:nw4pnj")
+
     def test_south_queensferry_region(self):
         searches = cr.build_searches(["South Queensferry"], ["citylets", "zoopla"], 800, {}, fetcher=None)
         urls = [s["url"] for s in searches]

@@ -40,7 +40,9 @@ import urllib.parse
 import urllib.request
 
 DEFAULT_TOWNS = "Inverkeithing,Rosyth,North Queensferry,South Queensferry"
-ALL_SITES = ["rightmove", "zoopla", "onthemarket", "openrent", "citylets", "spareroom", "gumtree"]
+ALL_SITES = ["rightmove", "onthemarket", "citylets", "lettingweb", "spareroom", "gumtree"]
+# Zoopla and OpenRent block automated checks (tested Dec 2026), so they're off by
+# default. OpenRent adverts are also listed on Rightmove. Add them back with SITES.
 
 # Council area each town sits in, for sites whose URLs need it.
 TOWN_REGION = {
@@ -61,7 +63,7 @@ LINK_PATTERNS = {
     "spareroom": r"/flatshare/[a-z0-9_\-]+/[a-z0-9_\-]+/\d+|flatshare_id=\d+",
     "gumtree": r"/p/property-to-rent/[a-z0-9\-]+/\d+",
     "s1homes": r"/property-to-rent/[^\"'#?\s]*\d{5,}[^\"'#?\s]*",
-    "lettingweb": r"/property/[^\"'#?\s]*\d{4,}[^\"'#?\s]*",
+    "lettingweb": r"/property-view/[a-z0-9\-]+/[a-z0-9\-]+/[a-z0-9]+/[a-z0-9]+",
 }
 GENERIC_PATTERN = r"/[^\"'#?\s<>]*(?:to-rent|for-rent|to-let|rent|letting|property|details)[^\"'#?\s<>]*\d{5,}"
 
@@ -109,11 +111,18 @@ def rightmove_location(town: str, fetcher=fetch) -> str | None:
     url = "https://los.rightmove.co.uk/typeahead?" + urllib.parse.urlencode(
         {"query": town, "limit": 10, "exclude": "STREET"}
     )
-    data = json.loads(fetcher(url))
-    for m in data.get("matches", []):
-        name = (m.get("displayName") or "").lower()
-        if name.startswith(town.lower()) and m.get("type") and m.get("id"):
-            return f"{m['type']}^{m['id']}"
+    body = fetcher(url)
+    matches = []
+    try:
+        matches = [(m.get("id"), m.get("type"), m.get("displayName")) for m in json.loads(body).get("matches", [])]
+    except ValueError:  # the endpoint sometimes answers in XML
+        for block in re.findall(r"<matches><id>.*?</displayName>", body, flags=re.S):
+            g = re.search(r"<id>(.*?)</id><type>(.*?)</type><displayName>(.*?)</displayName>", block, re.S)
+            if g:
+                matches.append(g.groups())
+    for mid, mtype, name in matches:
+        if mid and mtype == "REGION" and (name or "").lower().startswith(town.lower()):
+            return f"{mtype}^{mid}"
     return None
 
 
@@ -153,6 +162,8 @@ def build_searches(towns: list[str], sites: list[str], max_rent: int, state: dic
             elif site == "citylets":
                 urls.append(f"https://www.citylets.co.uk/flats-rent-{region}/{s}")
                 urls.append(f"https://www.citylets.co.uk/houses-rent-{region}/{s}")
+            elif site == "lettingweb":
+                urls.append(f"https://www.lettingweb.com/flats-to-rent/{s}?O=-date")
             elif site == "spareroom":
                 urls.append(f"https://www.spareroom.co.uk/flatshare/{region}/{slug(town, '_')}")
             elif site == "gumtree":
@@ -218,13 +229,15 @@ def canonical(url: str) -> str:
 def listing_id(url: str) -> str:
     """A stable id: site + the listing number, so the same advert reached by
     two different links (or found under two towns) only alerts once."""
-    nums = re.findall(r"\d{4,}", url)
     site = site_of(url)
+    if site == "lettingweb":
+        return f"lettingweb:{url.rstrip('/').rsplit('/', 1)[-1]}"
+    nums = re.findall(r"\d{4,}", url)
     return f"{site}:{nums[-1]}" if nums else f"{site}:{url}"
 
 
 PRICE_RE = re.compile(
-    r"£\s?(\d{1,3}(?:,\d{3})+|\d{2,5})(?:\.\d{2})?\s*(pcm|p\.c\.m\.?|per\s+(?:calendar\s+)?month|/\s*month|pw|p\.w\.?|per\s+week|/\s*week)",
+    r"£\s?(\d{1,3}(?:,\d{3})+|\d{2,5})(?:\.\d{2})?\s*(pcm|p\.c\.m\.?|pm\b|p/m|per\s+(?:calendar\s+)?month|a\s+month|/\s*month|pw|p\.w\.?|per\s+week|/\s*week)",
     re.I,
 )
 AVAIL_RE = re.compile(
@@ -266,8 +279,17 @@ def parse_listing(page: str) -> dict:
             "let_agreed": let_agreed, "head": (title + " " + text[:6000]).lower()}
 
 
+NOT_A_HOME = re.compile(
+    r"\b(parking|garage|car ?port|land|commercial|office|industrial|warehouse|storage|"
+    r"retail|shop|workshop|unit \d|lock ?up|yard|plot)\b", re.I)
+
+
+def is_home(title: str) -> bool:
+    return not NOT_A_HOME.search(title or "")
+
+
 def mentions_town(info: dict, url: str, towns: list[str]) -> bool:
-    hay = info.get("head", "") + " " + url.lower().replace("-", " ").replace("_", " ")
+    hay = (info.get("title", "") + " " + url).lower().replace("-", " ").replace("_", " ")
     return any(t.lower() in hay for t in towns)
 
 
@@ -382,7 +404,7 @@ def run(now: dt.datetime | None = None, fetcher=fetch, poster=post_ntfy, sleep=t
             sleep(REQUEST_GAP)
             item.update(title=info["title"], price=info["price"], available=info["available"], checked=True)
             seen[item["id"]].update(price=info["price"], title=info["title"][:120])
-            if info["let_agreed"]:
+            if info["let_agreed"] or not is_home(info["title"]):
                 continue
             if info["price"] and info["price"] > max_rent:
                 continue
@@ -481,6 +503,8 @@ def trial(fetcher=fetch, sleep=time.sleep, out_path: str = "trial_report.md") ->
             continue
         if info["let_agreed"]:
             skipped["let agreed"] += 1
+        elif not is_home(info["title"]):
+            skipped["not a home"] = skipped.get("not a home", 0) + 1
         elif info["price"] and info["price"] > max_rent:
             skipped["over budget"] += 1
         elif item["town"] and not mentions_town(info, item["url"], towns):
