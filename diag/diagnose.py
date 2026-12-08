@@ -2,21 +2,13 @@
 import os, re, sys, urllib.request
 sys.path.insert(0, ".")
 import check_rentals as cr
-os.makedirs("diag/out", exist_ok=True)
+import shutil; shutil.rmtree("diag/out", ignore_errors=True); os.makedirs("diag/out", exist_ok=True)
 log = [f"curl_cffi available: {cr.cffi_requests is not None}"]
 URLS = {
- "rm_typeahead": "https://los.rightmove.co.uk/typeahead?query=Rosyth&limit=10&exclude=STREET",
- "rm_typeahead2": "https://los.rightmove.co.uk/typeahead?query=rosyth",
- "rm_town": "https://www.rightmove.co.uk/property-to-rent/Rosyth.html",
- "rm_find": "https://www.rightmove.co.uk/property-to-rent/find.html?searchLocation=Rosyth&maxPrice=800",
- "openrent_plain": "https://www.openrent.co.uk/properties-to-rent/rosyth",
- "openrent_q": "https://www.openrent.co.uk/properties-to-rent/rosyth?term=Rosyth&prices_max=800",
- "zoopla": "https://www.zoopla.co.uk/to-rent/property/rosyth/",
- "citylets_flats": "https://www.citylets.co.uk/flats-rent-fife/inverkeithing",
- "citylets_fife": "https://www.citylets.co.uk/property-rent-fife/",
- "gumtree_detail": "https://www.gumtree.com/p/property-to-rent/big-size-double-room-to-rent-/1805399238",
- "s1homes": "https://www.s1homes.com/rent/fife/rosyth",
- "lettingweb": "https://www.lettingweb.com/flats-to-rent/rosyth",
+ "rm_find_loc": "https://www.rightmove.co.uk/property-to-rent/find.html?locationIdentifier=REGION%5E21128&maxPrice=800&radius=0.0&sortType=6&includeLetAgreed=false",
+ "rm_api": "https://www.rightmove.co.uk/api/_search?locationIdentifier=REGION%5E21128&channel=RENT&maxPrice=800&index=0&numberOfPropertiesPerPage=24&radius=0.0&sortType=6&includeLetAgreed=false&viewType=LIST&currencyCode=GBP&isFetching=false",
+ "rm_detail": "https://www.rightmove.co.uk/properties/89338560",
+ "lw_detail": "https://www.lettingweb.com/property-view/fife/kirkcaldy-central/ky2/nw4pnj",
 }
 def plain(u):
     req = urllib.request.Request(u, headers=cr.BROWSER_HEADERS)
