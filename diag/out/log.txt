@@ -1,0 +1,25 @@
+curl_cffi available: True
+rm_typeahead [cffi] HTTP 200 len=2051 final=https://los.rightmove.co.uk/typeahead?query=Rosyth&limit=10&exclude=STREET
+rm_typeahead [plain] ERROR HTTP Error 403: Forbidden
+rm_typeahead2 [cffi] HTTP 200 len=5143 final=https://los.rightmove.co.uk/typeahead?query=rosyth
+rm_typeahead2 [plain] ERROR HTTP Error 403: Forbidden
+rm_town [cffi] HTTP 200 len=307012 final=https://www.rightmove.co.uk/property-to-rent/Rosyth.html
+rm_town [plain] ERROR HTTP Error 403: Forbidden
+rm_find [cffi] HTTP 200 len=157876 final=https://www.rightmove.co.uk/page-not-found
+rm_find [plain] ERROR HTTP Error 403: Forbidden
+openrent_plain [cffi] HTTP 405 len=2091 final=https://www.openrent.co.uk/properties-to-rent/rosyth
+openrent_plain [plain] ERROR HTTP Error 405: Not Allowed
+openrent_q [cffi] HTTP 405 len=2091 final=https://www.openrent.co.uk/properties-to-rent/rosyth?term=Rosyth&prices_max=800
+openrent_q [plain] ERROR HTTP Error 405: Not Allowed
+zoopla [cffi] HTTP 403 len=5866 final=https://www.zoopla.co.uk/to-rent/property/rosyth/
+zoopla [plain] ERROR HTTP Error 403: Forbidden
+citylets_flats [cffi] HTTP 200 len=59637 final=https://www.citylets.co.uk/flats-rent-fife/inverkeithing/
+citylets_flats [plain] HTTP 200 len=59637 final=https://www.citylets.co.uk/flats-rent-fife/inverkeithing
+citylets_fife [cffi] HTTP 404 len=41869 final=https://www.citylets.co.uk/property-rent-fife/
+citylets_fife [plain] ERROR HTTP Error 404: Not Found
+gumtree_detail [cffi] HTTP 200 len=496820 final=https://www.gumtree.com/p/property-to-rent/big-size-double-room-to-rent-/1805399238
+gumtree_detail [plain] HTTP 200 len=511263 final=https://www.gumtree.com/p/property-to-rent/big-size-double-room-to-rent-/1805399238
+s1homes [cffi] HTTP 410 len=51405 final=https://www.s1homes.com/rent/fife/rosyth
+s1homes [plain] ERROR HTTP Error 410: Gone
+lettingweb [cffi] HTTP 200 len=654137 final=https://www.lettingweb.com/flats-to-rent/rosyth
+lettingweb [plain] HTTP 200 len=653987 final=https://www.lettingweb.com/flats-to-rent/rosyth
