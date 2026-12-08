@@ -274,7 +274,8 @@ def parse_listing(page: str) -> dict:
         price = monthly(pm.group(1), pm.group(2))
     am = AVAIL_RE.search(text)
     available = am.group(1).strip() if am else None
-    let_agreed = bool(re.search(r"let agreed|no longer available|now let\b", text[:3000], re.I))
+    let_agreed = bool(re.search(r"let agreed|now let\b|under offer", title, re.I)
+                      or re.search(r"(?:property|advert|listing|ad) (?:is )?no longer (?:available|active)", text, re.I))
     return {"title": title, "price": price, "available": available,
             "let_agreed": let_agreed, "head": (title + " " + text[:6000]).lower()}
 
