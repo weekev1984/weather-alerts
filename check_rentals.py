@@ -12,10 +12,13 @@ gets past some sites' bot checks). Configure with environment variables:
 
   NTFY_TOPIC      (required) your private ntfy topic name
   MAX_RENT        highest monthly rent to alert on (default 800)
-  TOWNS           comma-separated towns (default
-                  "Inverkeithing,Rosyth,North Queensferry,South Queensferry")
+  TOWNS           comma-separated towns to search (default: Edinburgh and
+                  nearby commuter towns, see DEFAULT_TOWNS)
+  AREA_POSTCODES  postcode areas/districts that also count as in the area
+                  (default "EH,KY11,KY12,KY3")
+  WHOLE_ONLY      "1" (default) skips rooms in shared flats and lodgings
   SITES           comma-separated sites to check (default: all of
-                  rightmove,zoopla,onthemarket,openrent,citylets,spareroom,gumtree)
+                  rightmove,onthemarket,citylets,lettingweb,spareroom,gumtree)
   EXTRA_SEARCHES  file of extra search-page URLs, one per line (default
                   "extra_searches.txt"); paste any saved search from any site
   NTFY_SERVER     ntfy server URL (default "https://ntfy.sh")
@@ -39,17 +42,30 @@ import time
 import urllib.parse
 import urllib.request
 
-DEFAULT_TOWNS = "Inverkeithing,Rosyth,North Queensferry,South Queensferry"
+DEFAULT_TOWNS = ("Edinburgh,Inverkeithing,Rosyth,North Queensferry,South Queensferry,Dalgety Bay,"
+                 "Dunfermline,Kirkliston,Livingston,Linlithgow,Musselburgh,Dalkeith")
+# An advert counts as "in the area" if its title or link names one of the towns
+# above or one of these postcode areas/districts (EH = Edinburgh and the Lothians,
+# KY11/KY12 = Dunfermline, Rosyth, Inverkeithing, Dalgety Bay; KY3 = Aberdour, Burntisland).
+DEFAULT_POSTCODES = "EH,KY11,KY12,KY3"
 ALL_SITES = ["rightmove", "onthemarket", "citylets", "lettingweb", "spareroom", "gumtree"]
 # Zoopla and OpenRent block automated checks (tested Dec 2026), so they're off by
 # default. OpenRent adverts are also listed on Rightmove. Add them back with SITES.
 
 # Council area each town sits in, for sites whose URLs need it.
 TOWN_REGION = {
+    "edinburgh": "edinburgh",
     "inverkeithing": "fife",
     "rosyth": "fife",
     "north queensferry": "fife",
     "south queensferry": "edinburgh",
+    "dalgety bay": "fife",
+    "dunfermline": "fife",
+    "kirkliston": "edinburgh",
+    "livingston": "west-lothian",
+    "linlithgow": "west-lothian",
+    "musselburgh": "east-lothian",
+    "dalkeith": "midlothian",
 }
 
 # How to recognise a single listing's link on each site's search page.
@@ -160,12 +176,15 @@ def build_searches(towns: list[str], sites: list[str], max_rent: int, state: dic
             elif site == "openrent":
                 urls.append(f"https://www.openrent.co.uk/properties-to-rent/{s}?term={q}&prices_max={max_rent}")
             elif site == "citylets":
-                urls.append(f"https://www.citylets.co.uk/flats-rent-{region}/{s}")
-                urls.append(f"https://www.citylets.co.uk/houses-rent-{region}/{s}")
+                area = "" if s == region else s   # the city page itself has no town part
+                urls.append(f"https://www.citylets.co.uk/flats-rent-{region}/{area}")
+                urls.append(f"https://www.citylets.co.uk/houses-rent-{region}/{area}")
             elif site == "lettingweb":
                 urls.append(f"https://www.lettingweb.com/flats-to-rent/{s}?O=-date")
             elif site == "spareroom":
-                urls.append(f"https://www.spareroom.co.uk/flatshare/{region}/{slug(town, '_')}")
+                sr_region = region.replace("-", "_")
+                urls.append(f"https://www.spareroom.co.uk/flatshare/{sr_region}" if s == region
+                            else f"https://www.spareroom.co.uk/flatshare/{sr_region}/{slug(town, '_')}")
             elif site == "gumtree":
                 urls.append(f"https://www.gumtree.com/property-to-rent/{s}?max_price={max_rent}")
             for i, u in enumerate(urls):
@@ -276,7 +295,8 @@ def parse_listing(page: str) -> dict:
     available = am.group(1).strip() if am else None
     let_agreed = bool(re.search(r"let agreed|now let\b|under offer", title, re.I)
                       or re.search(r"(?:property|advert|listing|ad) (?:is )?no longer (?:available|active)", text, re.I))
-    return {"title": title, "price": price, "available": available,
+    whole = bool(re.search(r"whole property|not available by the room|entire (?:flat|house|property)", text, re.I))
+    return {"title": title, "price": price, "available": available, "whole": whole,
             "let_agreed": let_agreed, "head": (title + " " + text[:6000]).lower()}
 
 
@@ -289,9 +309,31 @@ def is_home(title: str) -> bool:
     return not NOT_A_HOME.search(title or "")
 
 
-def mentions_town(info: dict, url: str, towns: list[str]) -> bool:
-    hay = (info.get("title", "") + " " + url).lower().replace("-", " ").replace("_", " ")
-    return any(t.lower() in hay for t in towns)
+SHARED_RE = re.compile(
+    r"\b(rooms?|flat ?share|house ?share|flatmates?|housemates?|lodger|lodging|live[- ]in landlord|"
+    r"shared (?:flat|house|accommodation|kitchen|bathroom)|hmo|bedsit|bed[- ]?space)\b", re.I)
+
+
+def is_whole_property(info: dict, url: str) -> bool:
+    """False for rooms in shared flats, lodgings and similar."""
+    if SHARED_RE.search(info.get("title") or ""):
+        return False
+    if "spareroom" in url:  # SpareRoom is mostly rooms; keep only whole-property ads
+        return bool(info.get("whole"))
+    return True
+
+
+def mentions_town(info: dict, url: str, towns: list[str], postcodes: list[str] | None = None) -> bool:
+    title = info.get("title", "")
+    hay = (title + " " + url).lower().replace("-", " ").replace("_", " ")
+    if any(t.lower() in hay for t in towns):
+        return True
+    for pc in postcodes or []:
+        pc = pc.strip().upper()
+        pattern = rf"\b{pc}\d{{1,2}}\b" if pc.isalpha() else rf"\b{pc}\b"
+        if re.search(pattern, title.upper()):
+            return True
+    return False
 
 
 # ---------------------------------------------------------------- ntfy
@@ -354,6 +396,8 @@ def run(now: dt.datetime | None = None, fetcher=fetch, poster=post_ntfy, sleep=t
     state_path = os.environ.get("STATE_FILE", "state.json")
     max_rent = int(os.environ.get("MAX_RENT") or 800)
     towns = [t.strip() for t in (os.environ.get("TOWNS") or DEFAULT_TOWNS).split(",") if t.strip()]
+    postcodes = [p.strip() for p in (os.environ.get("AREA_POSTCODES") or DEFAULT_POSTCODES).split(",") if p.strip()]
+    whole_only = (os.environ.get("WHOLE_ONLY") or "1") != "0"
     sites = [s.strip().lower() for s in (os.environ.get("SITES") or ",".join(ALL_SITES)).split(",") if s.strip()]
 
     state = load_state(state_path)
@@ -407,9 +451,11 @@ def run(now: dt.datetime | None = None, fetcher=fetch, poster=post_ntfy, sleep=t
             seen[item["id"]].update(price=info["price"], title=info["title"][:120])
             if info["let_agreed"] or not is_home(info["title"]):
                 continue
+            if whole_only and not is_whole_property(info, item["url"]):
+                continue
             if info["price"] and info["price"] > max_rent:
                 continue
-            if item["town"] is not None and not mentions_town(info, item["url"], towns):
+            if item["town"] is not None and not mentions_town(info, item["url"], towns, postcodes):
                 continue  # the site's search spilled into a neighbouring town
         except Exception as exc:
             print(f"{item['url']}: could not open advert ({exc}); alerting anyway", file=sys.stderr)
@@ -477,6 +523,8 @@ def trial(fetcher=fetch, sleep=time.sleep, out_path: str = "trial_report.md") ->
     """
     max_rent = int(os.environ.get("MAX_RENT") or 800)
     towns = [t.strip() for t in (os.environ.get("TOWNS") or DEFAULT_TOWNS).split(",") if t.strip()]
+    postcodes = [p.strip() for p in (os.environ.get("AREA_POSTCODES") or DEFAULT_POSTCODES).split(",") if p.strip()]
+    whole_only = (os.environ.get("WHOLE_ONLY") or "1") != "0"
     sites = [s.strip().lower() for s in (os.environ.get("SITES") or ",".join(ALL_SITES)).split(",") if s.strip()]
     searches = build_searches(towns, sites, max_rent, {}, fetcher)
     searches += extra_searches(os.environ.get("EXTRA_SEARCHES", "extra_searches.txt"))
@@ -508,7 +556,9 @@ def trial(fetcher=fetch, sleep=time.sleep, out_path: str = "trial_report.md") ->
             skipped["not a home"] = skipped.get("not a home", 0) + 1
         elif info["price"] and info["price"] > max_rent:
             skipped["over budget"] += 1
-        elif item["town"] and not mentions_town(info, item["url"], towns):
+        elif whole_only and not is_whole_property(info, item["url"]):
+            skipped["room or shared"] = skipped.get("room or shared", 0) + 1
+        elif item["town"] and not mentions_town(info, item["url"], towns, postcodes):
             skipped["other town"] += 1
         else:
             rows.append({**item, **info})

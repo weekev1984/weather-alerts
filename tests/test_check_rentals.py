@@ -70,6 +70,25 @@ class ParsingTests(unittest.TestCase):
                                       "https://www.lettingweb.com/flats-to-rent/rosyth", "lettingweb")
         self.assertEqual(cr.listing_id(lw[0]), "lettingweb:nw4pnj")
 
+    def test_whole_property_and_postcodes(self):
+        room = cr.parse_listing("<title>Big size double room to rent in Rosyth</title>£650pm")
+        self.assertFalse(cr.is_whole_property(room, "https://www.gumtree.com/p/property-to-rent/x/1"))
+        flat = cr.parse_listing("<title>2 bedroom flat to rent in Leith, EH6</title>£795 pcm")
+        self.assertTrue(cr.is_whole_property(flat, "https://www.rightmove.co.uk/properties/1"))
+        sr_room = cr.parse_listing("<title>Double room in Rosyth</title>£500 pcm")
+        sr_whole = cr.parse_listing("<title>2 bed flat in Inverkeithing</title>£700 pcm (whole property)")
+        self.assertFalse(cr.is_whole_property(sr_room, "https://www.spareroom.co.uk/flatshare/fife/rosyth/1"))
+        self.assertTrue(cr.is_whole_property(sr_whole, "https://www.spareroom.co.uk/flatshare/fife/inverkeithing/2"))
+        self.assertTrue(cr.mentions_town(flat, "https://x/1", ["Rosyth"], ["EH", "KY11"]))
+        kirkcaldy = cr.parse_listing("<title>Flat to rent in Octavia Street, Kirkcaldy, KY2</title>")
+        self.assertFalse(cr.mentions_town(kirkcaldy, "https://x/1", ["Rosyth"], ["EH", "KY11", "KY12", "KY3"]))
+
+    def test_edinburgh_urls(self):
+        urls = [s["url"] for s in cr.build_searches(["Edinburgh", "Livingston"], ["citylets", "spareroom"], 800, {}, None)]
+        self.assertIn("https://www.citylets.co.uk/flats-rent-edinburgh/", urls)
+        self.assertIn("https://www.spareroom.co.uk/flatshare/edinburgh", urls)
+        self.assertIn("https://www.citylets.co.uk/flats-rent-west-lothian/livingston", urls)
+
     def test_south_queensferry_region(self):
         searches = cr.build_searches(["South Queensferry"], ["citylets", "zoopla"], 800, {}, fetcher=None)
         urls = [s["url"] for s in searches]
