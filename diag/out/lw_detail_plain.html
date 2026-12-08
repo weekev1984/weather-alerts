@@ -1,0 +1,1161 @@
+<!doctype html>
+<html prefix="og: http://ogp.me/ns#" lang = "en">
+<head>
+    <meta charset="utf-8"><script type="text/javascript">window.NREUM||(NREUM={});NREUM.info = {"beacon":"bam.eu01.nr-data.net","errorBeacon":"bam.eu01.nr-data.net","licenseKey":"520d309a4f","applicationID":"10427959","transactionName":"MhBSZQoZXkBRBUEKVgtafWc7V2BBXxZQEU0cI1lUDztfXUQUWg9VAAcfeBYcVUs=","queueTime":0,"applicationTime":62,"agent":"","atts":""}</script><script type="text/javascript">(window.NREUM||(NREUM={})).init={"ajax":{"deny_list":["bam.eu01.nr-data.net"]},"feature_flags":["rum_v2"]};(window.NREUM||(NREUM={})).loader_config={"licenseKey":"520d309a4f","applicationID":"10427959","browserID":"10427971"};window.NREUM||(NREUM={}),__nr_require=function(t,e,n){function r(n){if(!e[n]){var i=e[n]={exports:{}};t[n][0].call(i.exports,function(e){var i=t[n][1][e];return r(i||e)},i,i.exports)}return e[n].exports}if("function"==typeof __nr_require)return __nr_require;for(var i=0;i<n.length;i++)r(n[i]);return r}({1:[function(t,e,n){function r(){}function i(t,e,n,r){return function(){return s.recordSupportability("API/"+e+"/called"),o(t+e,[u.now()].concat(c(arguments)),n?null:this,r),n?void 0:this}}var o=t("handle"),a=t(9),c=t(10),f=t("ee").get("tracer"),u=t("loader"),s=t(4),d=NREUM;"undefined"==typeof window.newrelic&&(newrelic=d);var p=["setPageViewName","setCustomAttribute","setErrorHandler","finished","addToTrace","inlineHit","addRelease"],l="api-",v=l+"ixn-";a(p,function(t,e){d[e]=i(l,e,!0,"api")}),d.addPageAction=i(l,"addPageAction",!0),d.setCurrentRouteName=i(l,"routeName",!0),e.exports=newrelic,d.interaction=function(){return(new r).get()};var m=r.prototype={createTracer:function(t,e){var n={},r=this,i="function"==typeof e;return o(v+"tracer",[u.now(),t,n],r),function(){if(f.emit((i?"":"no-")+"fn-start",[u.now(),r,i],n),i)try{return e.apply(this,arguments)}catch(t){throw f.emit("fn-err",[arguments,this,t],n),t}finally{f.emit("fn-end",[u.now()],n)}}}};a("actionText,setName,setAttribute,save,ignore,onEnd,getContext,end,get".split(","),function(t,e){m[e]=i(v,e)}),newrelic.noticeError=function(t,e){"string"==typeof t&&(t=new Error(t)),s.recordSupportability("API/noticeError/called"),o("err",[t,u.now(),!1,e])}},{}],2:[function(t,e,n){function r(t){if(NREUM.init){for(var e=NREUM.init,n=t.split("."),r=0;r<n.length-1;r++)if(e=e[n[r]],"object"!=typeof e)return;return e=e[n[n.length-1]]}}e.exports={getConfiguration:r}},{}],3:[function(t,e,n){var r=!1;try{var i=Object.defineProperty({},"passive",{get:function(){r=!0}});window.addEventListener("testPassive",null,i),window.removeEventListener("testPassive",null,i)}catch(o){}e.exports=function(t){return r?{passive:!0,capture:!!t}:!!t}},{}],4:[function(t,e,n){function r(t,e){var n=[a,t,{name:t},e];return o("storeMetric",n,null,"api"),n}function i(t,e){var n=[c,t,{name:t},e];return o("storeEventMetrics",n,null,"api"),n}var o=t("handle"),a="sm",c="cm";e.exports={constants:{SUPPORTABILITY_METRIC:a,CUSTOM_METRIC:c},recordSupportability:r,recordCustom:i}},{}],5:[function(t,e,n){function r(){return c.exists&&performance.now?Math.round(performance.now()):(o=Math.max((new Date).getTime(),o))-a}function i(){return o}var o=(new Date).getTime(),a=o,c=t(11);e.exports=r,e.exports.offset=a,e.exports.getLastTimestamp=i},{}],6:[function(t,e,n){function r(t,e){var n=t.getEntries();n.forEach(function(t){"first-paint"===t.name?l("timing",["fp",Math.floor(t.startTime)]):"first-contentful-paint"===t.name&&l("timing",["fcp",Math.floor(t.startTime)])})}function i(t,e){var n=t.getEntries();if(n.length>0){var r=n[n.length-1];if(u&&u<r.startTime)return;var i=[r],o=a({});o&&i.push(o),l("lcp",i)}}function o(t){t.getEntries().forEach(function(t){t.hadRecentInput||l("cls",[t])})}function a(t){var e=navigator.connection||navigator.mozConnection||navigator.webkitConnection;if(e)return e.type&&(t["net-type"]=e.type),e.effectiveType&&(t["net-etype"]=e.effectiveType),e.rtt&&(t["net-rtt"]=e.rtt),e.downlink&&(t["net-dlink"]=e.downlink),t}function c(t){if(t instanceof y&&!w){var e=Math.round(t.timeStamp),n={type:t.type};a(n),e<=v.now()?n.fid=v.now()-e:e>v.offset&&e<=Date.now()?(e-=v.offset,n.fid=v.now()-e):e=v.now(),w=!0,l("timing",["fi",e,n])}}function f(t){"hidden"===t&&(u=v.now(),l("pageHide",[u]))}if(!("init"in NREUM&&"page_view_timing"in NREUM.init&&"enabled"in NREUM.init.page_view_timing&&NREUM.init.page_view_timing.enabled===!1)){var u,s,d,p,l=t("handle"),v=t("loader"),m=t(8),g=t(3),y=NREUM.o.EV;if("PerformanceObserver"in window&&"function"==typeof window.PerformanceObserver){s=new PerformanceObserver(r);try{s.observe({entryTypes:["paint"]})}catch(h){}d=new PerformanceObserver(i);try{d.observe({entryTypes:["largest-contentful-paint"]})}catch(h){}p=new PerformanceObserver(o);try{p.observe({type:"layout-shift",buffered:!0})}catch(h){}}if("addEventListener"in document){var w=!1,b=["click","keydown","mousedown","pointerdown","touchstart"];b.forEach(function(t){document.addEventListener(t,c,g(!1))})}m(f)}},{}],7:[function(t,e,n){function r(t,e){if(!i)return!1;if(t!==i)return!1;if(!e)return!0;if(!o)return!1;for(var n=o.split("."),r=e.split("."),a=0;a<r.length;a++)if(r[a]!==n[a])return!1;return!0}var i=null,o=null,a=/Version\/(\S+)\s+Safari/;if(navigator.userAgent){var c=navigator.userAgent,f=c.match(a);f&&c.indexOf("Chrome")===-1&&c.indexOf("Chromium")===-1&&(i="Safari",o=f[1])}e.exports={agent:i,version:o,match:r}},{}],8:[function(t,e,n){function r(t){function e(){t(c&&document[c]?document[c]:document[o]?"hidden":"visible")}"addEventListener"in document&&a&&document.addEventListener(a,e,i(!1))}var i=t(3);e.exports=r;var o,a,c;"undefined"!=typeof document.hidden?(o="hidden",a="visibilitychange",c="visibilityState"):"undefined"!=typeof document.msHidden?(o="msHidden",a="msvisibilitychange"):"undefined"!=typeof document.webkitHidden&&(o="webkitHidden",a="webkitvisibilitychange",c="webkitVisibilityState")},{}],9:[function(t,e,n){function r(t,e){var n=[],r="",o=0;for(r in t)i.call(t,r)&&(n[o]=e(r,t[r]),o+=1);return n}var i=Object.prototype.hasOwnProperty;e.exports=r},{}],10:[function(t,e,n){function r(t,e,n){e||(e=0),"undefined"==typeof n&&(n=t?t.length:0);for(var r=-1,i=n-e||0,o=Array(i<0?0:i);++r<i;)o[r]=t[e+r];return o}e.exports=r},{}],11:[function(t,e,n){e.exports={exists:"undefined"!=typeof window.performance&&window.performance.timing&&"undefined"!=typeof window.performance.timing.navigationStart}},{}],ee:[function(t,e,n){function r(){}function i(t){function e(t){return t&&t instanceof r?t:t?u(t,f,a):a()}function n(n,r,i,o,a){if(a!==!1&&(a=!0),!l.aborted||o){t&&a&&t(n,r,i);for(var c=e(i),f=m(n),u=f.length,s=0;s<u;s++)f[s].apply(c,r);var p=d[w[n]];return p&&p.push([b,n,r,c]),c}}function o(t,e){h[t]=m(t).concat(e)}function v(t,e){var n=h[t];if(n)for(var r=0;r<n.length;r++)n[r]===e&&n.splice(r,1)}function m(t){return h[t]||[]}function g(t){return p[t]=p[t]||i(n)}function y(t,e){l.aborted||s(t,function(t,n){e=e||"feature",w[n]=e,e in d||(d[e]=[])})}var h={},w={},b={on:o,addEventListener:o,removeEventListener:v,emit:n,get:g,listeners:m,context:e,buffer:y,abort:c,aborted:!1};return b}function o(t){return u(t,f,a)}function a(){return new r}function c(){(d.api||d.feature)&&(l.aborted=!0,d=l.backlog={})}var f="nr@context",u=t("gos"),s=t(9),d={},p={},l=e.exports=i();e.exports.getOrSetContext=o,l.backlog=d},{}],gos:[function(t,e,n){function r(t,e,n){if(i.call(t,e))return t[e];var r=n();if(Object.defineProperty&&Object.keys)try{return Object.defineProperty(t,e,{value:r,writable:!0,enumerable:!1}),r}catch(o){}return t[e]=r,r}var i=Object.prototype.hasOwnProperty;e.exports=r},{}],handle:[function(t,e,n){function r(t,e,n,r){i.buffer([t],r),i.emit(t,e,n)}var i=t("ee").get("handle");e.exports=r,r.ee=i},{}],id:[function(t,e,n){function r(t){var e=typeof t;return!t||"object"!==e&&"function"!==e?-1:t===window?0:a(t,o,function(){return i++})}var i=1,o="nr@id",a=t("gos");e.exports=r},{}],loader:[function(t,e,n){function r(){if(!M++){var t=T.info=NREUM.info,e=m.getElementsByTagName("script")[0];if(setTimeout(u.abort,3e4),!(t&&t.licenseKey&&t.applicationID&&e))return u.abort();f(x,function(e,n){t[e]||(t[e]=n)});var n=a();c("mark",["onload",n+T.offset],null,"api"),c("timing",["load",n]);var r=m.createElement("script");0===t.agent.indexOf("http://")||0===t.agent.indexOf("https://")?r.src=t.agent:r.src=l+"://"+t.agent,e.parentNode.insertBefore(r,e)}}function i(){"complete"===m.readyState&&o()}function o(){c("mark",["domContent",a()+T.offset],null,"api")}var a=t(5),c=t("handle"),f=t(9),u=t("ee"),s=t(7),d=t(2),p=t(3),l=d.getConfiguration("ssl")===!1?"http":"https",v=window,m=v.document,g="addEventListener",y="attachEvent",h=v.XMLHttpRequest,w=h&&h.prototype,b=!1;NREUM.o={ST:setTimeout,SI:v.setImmediate,CT:clearTimeout,XHR:h,REQ:v.Request,EV:v.Event,PR:v.Promise,MO:v.MutationObserver};var E=""+location,x={beacon:"bam.nr-data.net",errorBeacon:"bam.nr-data.net",agent:"js-agent.newrelic.com/nr-1216.min.js"},O=h&&w&&w[g]&&!/CriOS/.test(navigator.userAgent),T=e.exports={offset:a.getLastTimestamp(),now:a,origin:E,features:{},xhrWrappable:O,userAgent:s,disabled:b};if(!b){t(1),t(6),m[g]?(m[g]("DOMContentLoaded",o,p(!1)),v[g]("load",r,p(!1))):(m[y]("onreadystatechange",i),v[y]("onload",r)),c("mark",["firstbyte",a.getLastTimestamp()],null,"api");var M=0}},{}],"wrap-function":[function(t,e,n){function r(t,e){function n(e,n,r,f,u){function nrWrapper(){var o,a,s,p;try{a=this,o=d(arguments),s="function"==typeof r?r(o,a):r||{}}catch(l){i([l,"",[o,a,f],s],t)}c(n+"start",[o,a,f],s,u);try{return p=e.apply(a,o)}catch(v){throw c(n+"err",[o,a,v],s,u),v}finally{c(n+"end",[o,a,p],s,u)}}return a(e)?e:(n||(n=""),nrWrapper[p]=e,o(e,nrWrapper,t),nrWrapper)}function r(t,e,r,i,o){r||(r="");var c,f,u,s="-"===r.charAt(0);for(u=0;u<e.length;u++)f=e[u],c=t[f],a(c)||(t[f]=n(c,s?f+r:r,i,f,o))}function c(n,r,o,a){if(!v||e){var c=v;v=!0;try{t.emit(n,r,o,e,a)}catch(f){i([f,n,r,o],t)}v=c}}return t||(t=s),n.inPlace=r,n.flag=p,n}function i(t,e){e||(e=s);try{e.emit("internal-error",t)}catch(n){}}function o(t,e,n){if(Object.defineProperty&&Object.keys)try{var r=Object.keys(t);return r.forEach(function(n){Object.defineProperty(e,n,{get:function(){return t[n]},set:function(e){return t[n]=e,e}})}),e}catch(o){i([o],n)}for(var a in t)l.call(t,a)&&(e[a]=t[a]);return e}function a(t){return!(t&&t instanceof Function&&t.apply&&!t[p])}function c(t,e){var n=e(t);return n[p]=t,o(t,n,s),n}function f(t,e,n){var r=t[e];t[e]=c(r,n)}function u(){for(var t=arguments.length,e=new Array(t),n=0;n<t;++n)e[n]=arguments[n];return e}var s=t("ee"),d=t(10),p="nr@original",l=Object.prototype.hasOwnProperty,v=!1;e.exports=r,e.exports.wrapFunction=c,e.exports.wrapInPlace=f,e.exports.argsToArray=u},{}]},{},["loader"]);</script>
+    <!--DEVICE VIEWPORT-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <!--TITLE-->
+    <title>
+        Property to rent in Octavia Street, Kirkcaldy, KY2 - Lettingweb
+    </title>
+    <!--META-->
+    <meta name="description" content="2 bedroom Flat to rent on Octavia Street, Kirkcaldy, KY2 Kirkcaldy. Let by Abbey Forth Property Management Ltd at &#163;850 PCM" />
+    <meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/1.jpg" /><meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/2.jpg" /><meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/3.jpg" /><meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/4.jpg" /><meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/5.jpg" /><meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/6.jpg" /><meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/7.jpg" /><meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/8.jpg" /><meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/9.jpg" /><meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/10.jpg" /><meta property="og:image" content="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/big/2065/1137529/11.jpg" /><meta property="og:description" content="2 bedroom Flat to rent on Octavia Street, Kirkcaldy, KY2 Kirkcaldy. Let by Abbey Forth Property Management Ltd at £850 PCM" /><meta property="og:url" content="https://lettingweb.com/property-view/fife/kirkcaldy-central/ky2/nw4pnj" /><meta property="og:local" content="en_GB" /><meta property="og:site_name" content="Lettingweb.com" /><meta property="og:type" content="website" />
+    <!--FAV ICON-->
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-touch-icon-114x114.png">
+    <!--STYLESHEETS-->
+    <link href="/styles/public?v=mPY-DGoIvskVUCUxp_vDLc9mCZkd88EePDr2RUM-gks1" rel="stylesheet"/>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link href="https://code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.min.css" rel="stylesheet" type="text/css">
+    
+    <link href="/content/css/newFeature.css" rel="stylesheet" />
+    <!-- SCRIPTS -->
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.11.4/jquery-ui.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+
+    
+    <script src="/scripts/public?v=JAjyj-PO7wjUpvOMSE34eIbZQ7Gv4PJS4XI_9PkHmEo1"></script>
+
+    <script src="/scripts/validation?v=abA2IYiL3MS0Et96X9xxkn9ufR68fXicfFJiRn1sO5I1"></script>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '388790424909211');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none"
+             src="https://www.facebook.com/tr?id=388790424909211&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+
+    <script src='https://www.google.com/recaptcha/api.js?render=6Le8ynoUAAAAAKal8yLj8WbbJuIP2kvKGL5BFyMr'></script>
+
+    <!-- Loqate -->
+    <script>(function (n, t, i, r) { var u, f; n[i] = n[i] || {}, n[i].initial = { accountCode: "INDIV12423", host: "INDIV12423.pcapredict.com" }, n[i].on = n[i].on || function () { (n[i].onq = n[i].onq || []).push(arguments) }, u = t.createElement("script"), u.async = !0, u.src = r, f = t.getElementsByTagName("script")[0], f.parentNode.insertBefore(u, f) })(window, document, "pca", "//INDIV12423.pcapredict.com/js/sensor.js")</script>
+
+    <!-- Oribi -->
+    <script type="application/javascript">
+        (function(b,o,n,g,s,r,c){if(b[s])return;b[s]={};b[s].scriptToken="Xy0yOTkyNzAwNTE";b[s].callsQueue=[];b[s].api=function(){b[s].callsQueue.push(arguments);};r=o.createElement(n);c=o.getElementsByTagName(n)[0];r.async=1;r.src=g;r.id=s+n;c.parentNode.insertBefore(r,c);})(window,document,"script","//cdn.oribi.io/Xy0yOTkyNzAwNTE/oribi.js","ORIBI");
+    </script>
+
+    
+
+
+    <link rel="stylesheet" type="text/css" href="/content/css/flexslider.css" />
+    <link href="/content/css/easy-responsive-tabs.css" rel="stylesheet" />
+
+</head>
+
+<body itemscope itemtype="https://schema.org/WebPage">
+    <div id="page">
+        <div id="cookieBar">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <p class="pull-left" style="margin: 5px 0;">Cookies help us deliver our services. By using our services, you agree to our use of cookies. <a href="/info/terms">Learn More</a> </p>
+                        <div class="pull-right">
+                            <button id="ex_cookiesDismiss" class="btn btn-success btn-sm">Accept Cookies</button>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+<script>
+    $(function pageload() {
+        $(".ShowDatePicker").datepicker({
+            showButtonPanel: true,
+            dateFormat: 'dd/mm/yy',
+            changeMonth: true,
+            changeYear: true,
+            beforeShow: function (input) {
+                setTimeout(function () {
+                    var buttonPane = $(input)
+                        .datepicker("widget")
+                        .find(".ui-datepicker-buttonpane");
+                    $("<button>", {
+                        text: "Any",
+                        click: function () {
+                            $.datepicker._clearDate(input);
+                            $(input).val("Any");
+                        }
+                    }).appendTo(buttonPane).addClass("ui-datepicker-clear ui-state-default ui-priority-primary ui-corner-all");
+                }, 1);
+            },
+        });
+    });
+
+    function OpenDatePicker(id) {
+        if (id != null) {
+            $("#"+id).focus();
+        }
+        else {
+            $(".ShowDatePicker").focus();
+        }        
+    }
+</script>
+
+<nav class="navbar navbar-expand-md navbar-toggleable-md navbar-light box-shadow background-darkblue fixed-top p-0" style="background-color: white;">
+    <div class="container" style="height: 100%;">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <a class="navbar-brand logo" href="/"><img src="/content/images/lettingweb_logo.png" alt="Lettingweb.com" /></a>
+        <button class="navbar-toggler" aria-expanded="false" aria-controls="navbarSupportedContent" aria-label="Toggle navigation" type="button" data-toggle="collapse" data-target=".navbar-collapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Collect the nav links, forms, and other content for toggling -->
+        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav ml-auto align-items-center" role="navigation" itemtype="https://schema.org/SiteNavigationElement" itemscope="">
+                <li class="dropdown d-none d-md-block d-lg-none mx-2">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">Menu <span class="caret"></span></a>
+                    <ul class="dropdown-menu px-4 py-2" style="z-index: 9999;" role="menu">
+                        <li class=" py-1">
+                            <span itemprop="name" content="Tenant"></span>
+                            <a href="/info/index/tenants" itemprop="url" style="color: black !important;">Tenants</a>
+                        </li>
+                        <li class=" py-1">
+                            <span itemprop="name" content="Agents"></span>
+                            <a href="/info/index/agents" itemprop="url" style="color: black !important;">Agents</a>
+                        </li>
+                        <li class=" py-1">
+                            <span itemprop="name" content="Landlord"></span>
+                            <a href="/landlord/enquiry" itemprop="url" style="color: black !important;">Landlords</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class=" d-block d-md-none d-lg-block mx-3 py-1">
+                    <span itemprop="name" content="Tenant"></span>
+                    <a href="/info/index/tenants" itemprop="url">Tenants</a>
+                </li>
+                <li class=" d-block d-md-none d-lg-block mx-3 py-1">
+                    <span itemprop="name" content="Agents"></span>
+                    <a href="/info/index/agents" itemprop="url">Agents</a>
+                </li>
+                <li class=" d-block d-md-none d-lg-block mx-3 py-1">
+                    <span itemprop="name" content="Landlord"></span>
+                    <a href="/landlord/enquiry" itemprop="url">Landlords</a>
+                </li>
+                    <li class=" mx-3 my-3">
+                        <a href="/signin">Register | Log in</a>
+                    </li>
+                <li id="favsheartitem" class="fav_menu ">
+                    <a class="" href="/favourites" id="fav_nav"><i class="fa fa-heart fa-lg mx-3 my-3"></i></a>
+                </li>
+                <li>
+                    <div class="form-inline float-left">
+                        <a href="#" class="btn btn-light " data-toggle="modal" data-target="#NewSearchModal"><i class="fa fa-search mx-3 py-1"></i></a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="modal fade" id="NewSearchModal" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    
+
+<div class="modal-dialog">
+    <div class="modal-content border-0">
+        <div class="modal-header d-block">
+            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+            <h4 class="modal-title">Filter your search results</h4>
+        </div>
+
+        <form method="post" action="/flats-to-rent/route" class="SearchFilterForm">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="font-weight-bold">Location</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control js_auto_complete ex_autoComplete_refine" name="term" required placeholder="Search ..." value="" />
+                        <span class="input-group-btn">
+                            <button class="btn btn-success" style="border-top-left-radius: 0px; border-bottom-left-radius: 0px;" type='submit'><span><i class="fa fa-search"></i></span></button>
+                        </span>
+                    </div>
+                </div>
+                <hr />
+                <label class="font-weight-bold">Monthly rent (£)</label>
+                <div class="row mx-0">
+                    <div class="form-group col-4 pl-0 price-min">
+                        <select name="RentMin" class="form-control">
+                            <option>No min</option>
+                                <option value="100" >&#163; 100</option>
+                                <option value="200" >&#163; 200</option>
+                                <option value="300" >&#163; 300</option>
+                                <option value="400" >&#163; 400</option>
+                                <option value="500" >&#163; 500</option>
+                                <option value="600" >&#163; 600</option>
+                                <option value="700" >&#163; 700</option>
+                                <option value="800" >&#163; 800</option>
+                                <option value="900" >&#163; 900</option>
+                                <option value="1000" >&#163; 1,000</option>
+                                <option value="1100" >&#163; 1,100</option>
+                                <option value="1200" >&#163; 1,200</option>
+                                <option value="1300" >&#163; 1,300</option>
+                                <option value="1400" >&#163; 1,400</option>
+                                <option value="1500" >&#163; 1,500</option>
+                                <option value="1600" >&#163; 1,600</option>
+                                <option value="1700" >&#163; 1,700</option>
+                                <option value="1800" >&#163; 1,800</option>
+                                <option value="1900" >&#163; 1,900</option>
+                                <option value="2000" >&#163; 2,000</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-4 price-max">
+                        <select name="RentMax" class="form-control">
+                            <option>No max</option>
+                                <option value="2000" >&#163; 2,000</option>
+                                <option value="1900" >&#163; 1,900</option>
+                                <option value="1800" >&#163; 1,800</option>
+                                <option value="1700" >&#163; 1,700</option>
+                                <option value="1600" >&#163; 1,600</option>
+                                <option value="1500" >&#163; 1,500</option>
+                                <option value="1400" >&#163; 1,400</option>
+                                <option value="1300" >&#163; 1,300</option>
+                                <option value="1200" >&#163; 1,200</option>
+                                <option value="1100" >&#163; 1,100</option>
+                                <option value="1000" >&#163; 1,000</option>
+                                <option value="900" >&#163; 900</option>
+                                <option value="800" >&#163; 800</option>
+                                <option value="700" >&#163; 700</option>
+                                <option value="600" >&#163; 600</option>
+                                <option value="500" >&#163; 500</option>
+                                <option value="400" >&#163; 400</option>
+                                <option value="300" >&#163; 300</option>
+                                <option value="200" >&#163; 200</option>
+                                <option value="100" >&#163; 100</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-4 pr-0">
+                        <div class="checkbox my-2">
+                            <label>
+                                <input name="IncludingBills" type="checkbox" value="true" /><input name="IncludingBills" type="hidden" value="false" />
+                                Include bills
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <hr />
+                
+                <label class="control-label font-weight-bold">Bedrooms</label>
+                <div class="row mx-0">
+                    <div class="form-group col-6 pl-0 beds-min">
+                        <select name="BedsMin" class="form-control">
+                            <option>No min</option>
+                                <option value="0" >0 Beds/Studio</option>
+                                <option value="1" >1 Beds</option>
+                                <option value="2" >2 Beds</option>
+                                <option value="3" >3 Beds</option>
+                                <option value="4" >4 Beds</option>
+                                <option value="5" >5 Beds</option>
+                                <option value="6" >6 Beds</option>
+                                <option value="7" >7 Beds</option>
+                                <option value="8" >8 Beds</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6 pr-0 beds-max">
+                        <select name="BedsMax" class="form-control">
+                            <option>No max</option>
+                                <option value="8" >8 Beds</option>
+                                <option value="7" >7 Beds</option>
+                                <option value="6" >6 Beds</option>
+                                <option value="5" >5 Beds</option>
+                                <option value="4" >4 Beds</option>
+                                <option value="3" >3 Beds</option>
+                                <option value="2" >2 Beds</option>
+                                <option value="1" >1 Beds</option>
+                                <option value="0" >0 Beds/Studio</option>
+                        </select>
+                    </div>
+                </div>
+                <hr />
+                <div class="clearfix"></div>
+                <div class="row mx-0">
+                    <div class="form-group col-6 pl-0">
+                        <label class="font-weight-bold">Furnished type</label>
+                        <select name="Furnished" class="form-control">
+                                <option  value="Any">Any furnished</option>
+                                <option  value="Furnished">Furnished</option>
+                                <option  value="PartFurnished">Part furnished</option>
+                                <option  value="Unfurnished">Unfurnished</option>
+                                <option  value="NotSpecified">Not specified</option>
+                                <option  value="FurnishedUnfurnished">Furnished/Unfurnished</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6 pr-0">
+                        <label class="font-weight-bold">Property type</label>
+                        <select name="PropType" class="form-control">
+                                <option  value="Any">Any property type</option>
+                                <option  value="House">House</option>
+                                <option  value="FlatsApartments">Flats / Apartments</option>
+                                <option  value="MobileHomes">Mobile homes</option>
+                                <option  value="GuestHouseHotel">Guest house / Hotel</option>
+                                <option  value="RetirementProperty">Retirement property</option>
+                                <option  value="Share">Share</option>
+                                <option  value="GarageParking">Garage / Parking</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row mx-0">
+                    <div class="form-group col-6 pl-0">
+                        <label class="font-weight-bold">Let type</label>
+                        <select name="LetType" class="form-control">
+                                <option  value="Any">Any let type</option>
+                                <option  value="LongTerm">Long term</option>
+                                <option  value="ShortTerm">Short term</option>
+                                <option  value="Student">Student</option>
+                                <option  value="Holiday">Holiday</option>
+                                <option  value="MidMarketRent">Mid market rent</option>
+                                <option  value="Festival">Festival</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6 pr-0">
+                        <label class="font-weight-bold">Move in date</label>
+                        <div class="input-group input-group-bs4">
+
+                            <input  name="MoveInDate" class="form-control ShowDatePicker" value="Any" />
+                            <span class="input-group-addon-bs4">
+                                <a href="javascript:OpenDatePicker()"><i class="fa fa-calendar"></i></a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mx-0">
+                    <div class="form-group col-6 px-0">
+                        <label class="font-weight-bold">Added to site</label>
+                        <select name="Added" class="form-control">
+                                <option  value="Any">Added any time</option>
+                                <option  value="LastDay">Last 24 hours</option>
+                                <option  value="LastWeek">Last 7 days</option>
+                                <option  value="LastMonth">Last month</option>
+                        </select>
+                        <label class="font-weight-bold" style="margin-top:15px;">Keyword</label>
+                        <span style="margin-left: 10px;" class="fa fa-question-circle inline_block" data-toggle="tooltip" title="Keyword search allows you to find properties that include specific words or phrases. For example, On Street Parking, Private Garden, etc."></span>
+                        <input type="text" class="form-control js_auto_complete ex_autoComplete_refine" name="keyword" />
+                    </div>
+                    <div class="form-group col-6 mt-3">
+                        <div class="checkbox">
+                            <label>
+                                <input checked="checked" name="HasPhotos" type="checkbox" value="true" /><input name="HasPhotos" type="hidden" value="false" />
+                                Must have photos
+                            </label>
+                        </div>
+                        <div class="checkbox">
+                            <label>
+                                <input name="HasVideos" type="checkbox" value="true" /><input name="HasVideos" type="hidden" value="false" />
+                                Must have videos
+                            </label>
+                        </div>
+                        <div class="checkbox">
+                            <label>
+                                <input id="Has360Tour" name="Has360Tour" type="checkbox" value="true" /><input name="Has360Tour" type="hidden" value="false" />
+                                Must have 360 tours
+                            </label>
+                        </div>
+                        <div class="checkbox">
+                            <label>
+                                <input id="LetAgreed" name="LetAgreed" type="checkbox" value="true" /><input name="LetAgreed" type="hidden" value="false" />
+                                Include let agreed
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <input type="hidden" name="S" value="25">
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-block btn-success">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</div>
+      
+
+        
+
+        <noscript>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12 alert alert-warning">
+                        <p class="h2" style="margin: 5px 0; text-align: center;">For a better experience on Lettingweb.com, enable JavaScript in your browser.</p>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </div>
+        </noscript>
+
+
+        
+
+<link href="/content/css/ClearViewStyle.css" rel="stylesheet" />
+<script src="/scripts/froogaloop2.min.js"></script>
+
+
+
+
+<div class="container no_padding">
+
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="row">
+                <div class="col-12 col-lg-10 TitleField">
+                    <h4><strong>2 Bedroom Flat to Rent <br /><span><i class="fa fa-map-marker"></i></span> Octavia Street, Kirkcaldy, KY2</strong></h4>
+                </div>
+                <div class="col-12 col-lg-2 PriceField">
+                    <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                        <span itemprop="priceCurrency" content="GBP"></span>
+                        <span itemprop="name" content="Rent"></span>
+                        <h3 itemprop="price" content="850.00">
+                            <i class="fa fa-home"></i> &#163;850 <span>PCM</span>
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row ">
+        <div class="col-xl-12">
+            <div class="row propertyDetails">
+                <div class="col-lg-8 caroselContainer p-0">
+                    <div id="sliderWrap">
+                        <span class="d-none d-lg-block" style="position: absolute; top: 10px; left: 10px; z-index: 100;">
+
+    <div class="badge-success px-1">New</div>
+
+</span>
+                        <div id="slider" class="flexslider">
+                            <ul class="slides">
+                                    <li data-thumb="https://app.immoviewer.com/portal/tour/3168748">
+                                        <iframe src="https://app.immoviewer.com/portal/tour/3168748" style="height: 100%; width: 100%;"></iframe>
+                                    </li>
+
+
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/1.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/1.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 1</div>
+                                        </li>
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/2.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/2.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 2</div>
+                                        </li>
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/3.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/3.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 3</div>
+                                        </li>
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/4.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/4.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 4</div>
+                                        </li>
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/5.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/5.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 5</div>
+                                        </li>
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/6.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/6.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 6</div>
+                                        </li>
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/7.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/7.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 7</div>
+                                        </li>
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/8.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/8.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 8</div>
+                                        </li>
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/9.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/9.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 9</div>
+                                        </li>
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/10.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/10.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 10</div>
+                                        </li>
+                                        <li data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/11.jpg">
+                                            <img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/full/2065/1137529/11.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" />
+                                                <div class="shadow_bar text-center d-none d-md-block">Photo 11</div>
+                                        </li>
+                            </ul>
+                        </div>
+                        <div id="carousel" class="flexslider">
+                            <ul class="slides">
+                                    <li class="VirtualTourThumb">
+                                        <img src="/content/images/icons/VT Icon_Selected Listing.svg" />
+                                    </li>
+
+
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/1.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/1.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/2.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/2.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/3.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/3.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/4.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/4.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/5.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/5.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/6.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/6.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/7.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/7.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/8.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/8.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/9.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/9.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/10.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/10.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                                        <li>
+                                            <a data-thumb="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/11.jpg"><img itemprop="image" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/images/thumb/2065/1137529/11.jpg" alt="Property to rent in Octavia Street, Kirkcaldy, KY2" /></a>
+                                        </li>
+                            </ul>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+                <div class="col-lg-4 propInfoContainer p-0">
+                    <div class="row mx-0 px-2">
+                        <div class="col-lg-12 pt-2">
+                            <div>
+                                    <p><strong>Deposit: &#163;850</strong></p>
+                                    <br />
+                                <div class="fav">
+                                    <a title="Add property to favourites" data-pid="nw4pnj" class="">
+                                        <i class="fa fa-heart fa-2x"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div>
+                                <p>
+                                    <span><i class="fa fa-plus"></i> added 2 hours ago</span>
+                                    <br />
+                                    <strong>Available: Now!</strong>
+                                </p>
+                            </div>
+                            <br />
+                            <div class="property_stat_icons">
+                                <div><a><span><i class="fa fa-bed"></i></span>  2</a></div>
+                                    <div class="leftBorder"><a><span><i class="fa fa-bathtub"></i></span>  1</a></div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-lg-12 p-0">
+                                    <p>A traditional main door upper flat less than 1 mile from Kirkcaldy train station. This two bedroom flat has been upgraded in 2026, with new d&#233;cor and flooring throughout, gas central heating and double glazing. There is a new kitchen with appliances and upgraded bathroom with shower. The lounge is a generous public room overlooking shared and private gardens to the rear. Available UNFURNISHED. 178...</p>
+                                </div>
+                            </div>
+                            <br />
+                        </div>
+                    </div>
+                    <div style="margin: 0 -1px 0 -1px;">
+                        <div class="sharepanel">
+                            <div class="row mx-0">
+                                <div class="d-none d-xl-block col-xl-5 p-0 ">
+                                    <a class="pl-1">
+                                        <span>
+                                            <i class="fa fa-share-square-o"></i> Share this property
+                                        </span>
+                                    </a>
+                                </div>
+                                <div id="socialShare" class="col-lg-12 col-xl-7 float-right py-2">
+                                    <ul>
+
+                                        <li class="fb"><a href="javascript:poptastic(&#39;https://www.facebook.com/sharer/sharer.php?u=https://www.lettingweb.com/property-view/fife/kirkcaldy-central/ky2/nw4pnj&#39;,&#39;550&#39;,&#39;420&#39;)" class=""><i class="fa fa-facebook fa-lg"></i></a></li>
+                                        <li class="tw"><a href="javascript:poptastic(&#39;https://twitter.com/share?text=Check+out+this+property+I+found+on+%40Lettingweb!&amp;url=https%3a%2f%2fwww.lettingweb.com%2fproperty-view%2ffife%2fkirkcaldy-central%2fky2%2fnw4pnj&amp;hashtags=&#39;,&#39;550&#39;,&#39;420&#39;)" class=""><i class="fa fa-twitter fa-lg"></i></a></li>
+                                        <li class="pin"><a href="javascript:poptastic(&#39;http://www.pinterest.com/pin/create/button/?url=https%3a%2f%2fwww.lettingweb.com%2fproperty-view%2ffife%2fkirkcaldy-central%2fky2%2fnw4pnj&amp;media=https%3a%2f%2fs3-eu-west-1.amazonaws.com%2flettingweb%2fproperty%2fimages%2ffull%2f2065%2f1137529%2f1.jpg&amp;description=**Freshly+Upgraded+Two+Bedroom+Flat+with+New+D%c3%a9cor+and+Flooring**+This+two+bedroom+flat+offers+freshly+upgraded+accommodation%2c+with+new+d%c3%a9cor+and+flooring+throughout.+Upgraded+in+2026%2c+the+property+presents+an+appealing+opportunity+for+those+looking+for+a+home+with+a+refreshed+interior+and+the+conve...&#39;,&#39;750&#39;,&#39;434&#39;)" class=""><i class="fa fa-pinterest fa-lg"></i></a></li>
+                                        <li class="linkedin"><a href="javascript:poptastic(&#39;https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fwww.lettingweb.com%2fproperty-view%2ffife%2fkirkcaldy-central%2fky2%2fnw4pnj&amp;summary=Check+out+this+property+I+found+on+%40Lettingweb!&amp;source=LinkedIn&#39;,&#39;550&#39;,&#39;420&#39;)" class=""><i class="fa fa-linkedin fa-lg"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dialer">
+                            <a href="tel:01383697669">Call <span><i class="fa fa-phone"></i></span> 01383697669</a>
+                        </div>
+                            <div class="enquirybutton">
+                                <a href="javascript:openEnquiryForm('NW4PNJ','Abbey Forth Property Management Ltd')">Make an enquiry <span><i class="fa fa-chevron-right"></i></span></a>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<div class="container p-0">
+    <div class="row">
+        <div class="col-lg-12">
+            <div id="propInfoNav">
+                <ul class="resp-tabs-list tab_identifier_1">
+                    <li>
+                        <a>Property Description</a>
+                    </li>
+                        <li>
+                            <a>360° Tour</a>
+                        </li>
+                                                                <li>
+                            <a>Floor Plan</a>
+                        </li>
+                    <li id="MapTabBtn">
+                        <a>Map View</a>
+                    </li>
+                    <li>
+                        <a>Total Cost of Living</a>
+                    </li>
+                    <li>
+                        <a>Agent Details</a>
+                    </li>
+                </ul>
+                <div class="resp-tabs-container tab_identifier_1">
+                    <div id="prop_desc">
+                        
+<div class="container navTabDetails">
+    <div class="">
+        <div class="row">
+            <div class="col-md-7" style="border-right:1px solid #9B9B9B;">
+                <h3><strong>Property Description</strong></h3>
+                <p itemprop="description" class="prop_desc_text mb-2">
+
+
+                    A traditional main door upper flat less than 1 mile from Kirkcaldy train station. This two bedroom flat has been upgraded in 2026, with new décor and flooring throughout, gas central heating and double glazing. There is a new kitchen with appliances and upgraded bathroom with shower. The lounge is a generous public room overlooking shared and private gardens to the rear. Available UNFURNISHED. 1784472/250/30062<br/><br>**Freshly Upgraded Two Bedroom Flat with New Décor and Flooring** This two bedroom flat offers freshly upgraded accommodation, with new décor and flooring throughout. Upgraded in 2026, the property presents an appealing opportunity for those looking for a home with a refreshed interior and the convenience of gas central heating and double glazing. The two bedrooms provide flexibility to suit a range of needs, whether both are used for sleeping accommodation or one is arranged as a home office, guest room or additional space for hobbies. The new décor gives the flat a consistent finish throughout, while the new flooring contributes to its updated presentation. Gas central heating provides warmth throughout the property, and double glazing is a further practical feature. With its combination of two bedrooms and recently upgraded interiors, this flat offers a straightforward setting that can be furnished and arranged to reflect individual preferences. 1784472/250/30062
+                    <br />
+
+                                            <h5><i class="fa fa-id-card"></i> Agent registration number: <a style="display:inline" href="https://register.lettingagentregistration.gov.scot/searchresult/2301005">2301005</a></h5>
+                    <h5><i class='fa fa-map-marker'></i> Areas: <a style="display:inline" href=/flats-to-rent/Fife>Fife</a>, <a style="display:inline" href=/flats-to-rent/Kirkcaldy>Kirkcaldy</a>, <a style="display:inline" href=/flats-to-rent/Kirkcaldy-Central>Kirkcaldy Central</a></h5>                </p>
+            </div>
+            <div class="col-md-5">
+                <hr class="d-block d-md-none" />
+                    <h3><strong>Features</strong></h3>
+                    <ul>
+                                    <li><span><i class="fa fa-check-square-o"></i></span> Central Heating</li>
+                                    <li><span><i class="fa fa-check-square-o"></i></span> Double Glazing</li>
+                                    <li><span><i class="fa fa-check-square-o"></i></span> Private Garden</li>
+                                <li><span><i class="fa fa-check-square-o"></i></span> Unfurnished</li>
+
+                                <li><span><i class="fa fa-check-square-o"></i></span> Freshly upgraded in 2026</li>
+                    </ul>
+                    <hr />
+                <h3><strong>Marketed by</strong></h3>
+                <div class="AgentLogoContainer">
+                    <img style="max-width:250px; max-height:250px;" src="https://s3-eu-west-1.amazonaws.com/lettingweb/agentlogos/full/2065.jpg" onerror="NoLogoError()" />
+                </div>
+                <br />
+            </div>
+        </div>
+    </div>
+</div>
+
+                    </div>
+                        <div id="360_tab">
+                            
+
+
+<div class="navTabDetails">
+    <div class="container">
+            <div class="row">
+                <div class="col-md-12 prop_desc_text">
+                    <h4>Virtual Tour</h4>
+                    <iframe src="https://app.immoviewer.com/portal/tour/3168748" frameborder="0"
+                            style="position: relative; width: 100%; min-height: 400px;" allowfullscreen></iframe>
+                </div>
+            </div>
+    </div>
+</div>
+
+                        </div>
+                                                                <div id="floor_plan">
+                            <div class="panel panel-default">
+                                <img id="easyzoom" style=" object-fit: cover;" src="https://s3-eu-west-1.amazonaws.com/lettingweb/property/floorplans/2065/1137529/1.jpg" />
+                            </div>
+                        </div>
+                    <div id="map_view">
+                        <div id="prop_map"></div>
+                    </div>
+                    <div id="total_living_costs">
+                        <div class=" d-none d-md-block">
+                            
+
+<div class="container navTabDetails px-0">
+        <div class="row">
+            <div class="col-xl-12">
+                <h2><strong>Total cost of living</strong></h2>
+            </div>
+        </div>
+        <div class="row TCLtool mx-0">
+            <div class="col-6 TCLMain">
+                <center>
+                    <br/><br/>
+                    <h1>
+                        <i class="fa fa-money"></i>
+                        <br />
+                        <span class="cl-currency">&pound;</span>1,124*
+                    </h1>                   
+                    <p>
+                        per month
+                        <br/>
+                        <span><i class=""></i></span>
+                    </p>
+                    <br/>
+                    <a href="/info/terms/t7">Total cost of living guide*</a>
+                    <br/>
+                </center>                
+            </div>
+            <div class="col-6 TCLDetail">                
+                    <table>
+                        <tr>
+                            <td class="d-none d-lg-table-cell"><h1><i class="fa fa-home"></i></h1></td>
+                            <td><h2>Rent</h2></td>
+                            <td><h2><span class="cl-currency">&pound;</span> 850</h2></td>
+                        </tr>
+                        <tr>
+                            <td class="d-none d-lg-table-cell"><h1><i class="fa fa-bank"></i></h1></td>
+                            <td><h2>Council Tax</h2></td>
+                            <td><h2>&#163; 202*</h2></td>
+                        </tr>
+                        <tr>
+                            <td class="d-none d-lg-table-cell"><h1><i class="fa fa-bolt"></i></h1></td>
+                            <td><h2>Energy</h2></td>
+                            <td><h2><span class="cl-currency">&pound;</span> 72*</h2></td>
+                        </tr>
+                    </table>                
+            </div>            
+        </div>
+        <div class="row">
+            <div class="col-xl-12">
+                <br/>
+            </div>
+        </div>
+    </div>
+
+                        </div>
+                        <div class="d-block d-md-none">
+                            
+    
+    <div id="livingCostWidget" class="panel panel-default" >        
+        <div class="cl-header cl-blue">
+            <div class="cl-price white"><span class="cl-currency">&pound;</span>1,124*</div>
+            <div class="cl-frequency white">per month</div>
+            <div class="white"><span><i class=""></i></span> </div>
+        </div>
+        <div class="cl-body">
+            <ul class="cl-breakdown">
+                <li class="cl-rent"><span class="cl-icon cl-blue"><i class="fa fa-home white" aria-hidden="true"></i></span>Rent<span class="float-right">&pound;850</span></li>
+                <li class="cl-tax"><span class="cl-icon cl-blue"><i class="fa fa-bank white" aria-hidden="true"></i></span>Council Tax<span class="float-right">&#163;202*</span></li>
+                <li class="cl-energy"><span class="cl-icon cl-blue"><i class="fa fa-bolt white" aria-hidden="true"></i></span>Energy<span class="float-right">&pound;72*</span></li>
+            </ul>
+            <hr />
+            <div class="float-right" style="display: block;">
+                <small><a href="/info/terms/t7" target="_blank">Total cost of living - guide *</a></small>
+            </div>
+        </div>
+    </div>
+
+                        </div>
+                    </div>
+                    <div id="agent_details_tab">
+                        <div class="navTabDetails">
+    <div class="container" >
+        <div class="row">
+            <div class="col-md-7 prop_desc_text" style="border-right:1px solid #9B9B9B;">
+                <h2><strong>Agent details</strong></h2>
+
+                <p>
+                    <strong>Abbey Forth Property Management Ltd</strong><br/>
+                    
+Laich House <br />
+                    5 Castle Court <br />
+                     <br />
+                                        Dunfermline <br />
+
+                    KY11 8PB
+                </p>
+
+                <p><i class="fa fa-phone-square fa-lg"></i> 01383697669</p>
+                <p><i class="fa fa-envelope-square fa-lg"></i> lettings@abbeyforth.co.uk</p>
+
+                <hr />
+
+                    <p><strong>Agent registration number: </strong>2301005</p>
+                
+                    <p><strong>Services: </strong></p>
+                    <ul>
+                            <li><span><i class="fa fa-check-square-o"></i></span> Letting</li>
+                            <li><span><i class="fa fa-check-square-o"></i></span> Property Management</li>
+                    </ul>
+            </div>
+            <div class="col-md-5">
+                <hr class="hidden-lg hidden-md"/>
+                <h2><strong>Information:</strong></h2>
+                <div class="AgentLogoContainer">
+                    <img src="https://s3-eu-west-1.amazonaws.com/lettingweb/agentlogos/thumb/2065.jpg" onerror="NoLogoError()" />
+                </div>
+                <br />
+                
+                <div class="btn-block" style="padding:15px;">
+                    <a href="/microsite/2065/contact" class="btn btn-primary btn-wide">Contact agent</a>
+                    <br />
+                    <a href="/microsite/2065/properties" class="btn btn-success btn-wide">View other properties</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+
+<div id="floatingFooter" class="d-block d-md-none">
+    <ul>
+        <li>
+
+            <a href="/">
+                <i class="fa fa-reply"></i>
+            </a>
+        </li>
+        <li>
+                <a href="tel:01383697669"><i class="fa fa-phone"></i></a>
+        </li>
+        <li>
+                <a href="javascript:openEnquiryForm('NW4PNJ')"><i class="fa fa-envelope"></i></a>
+        </li>
+    </ul>
+</div>
+
+
+<!-- Contact Agent Modal -->
+<div class="modal fade" id="myModal3" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title" id="myModalLabel">Contact Agent</h4>
+            </div>
+            <div class="modal-body">
+                <form action="/propertyview/propertyenquiry?listingId=nw4pnj" class="form" method="post"><input name="__RequestVerificationToken" type="hidden" value="ylxO7iumj_gNoC52hFWCRDe45UFZdURb1lB2Q1fY83zyT1sx2X-GZmvxjOsRMG6euk-VXmP8PPBHhdRM4_gSMtEmpmzE4hAd-y_oTEY58vo1" />        <div class = "form-group">
+            <span class="field-validation-valid" data-valmsg-for="Name" data-valmsg-replace="true"></span>
+            <input class="form-control" id="Name" name="Name" placeholder="Name" type="text" value="" />
+        </div>
+        <div class = "form-group">
+            <span class="field-validation-valid" data-valmsg-for="Message" data-valmsg-replace="true"></span>
+            <textarea class="form-control enquiry" cols="20" data-val="true" data-val-required="You must enter a message." id="Message" name="Message" rows="2">
+</textarea>
+        </div>
+        <div class = "form-group">
+            <input class="form-control" data-val="true" data-val-length="Phone number must be between 10 and 20 characters." data-val-length-max="20" data-val-length-min="10" data-val-regex="Please, enter a valid phone number." data-val-regex-pattern="^[-+\d+() ]+$" id="Phone" name="Phone" placeholder="Phone Number (Optional)" type="text" value="" />
+            <span class="field-validation-valid" data-valmsg-for="Phone" data-valmsg-replace="true"></span>
+        </div>
+        <div class = "form-group">
+            <span class="field-validation-valid" data-valmsg-for="Email" data-valmsg-replace="true"></span>
+            <input class="form-control" data-val="true" data-val-email="Please, enter a valid email address." data-val-required="You must enter your email address." id="Email" name="Email" placeholder="Email" type="text" value="" />
+        </div>
+        <div class = "checkbox">
+            <label>
+                <input class="check-box" data-val="true" data-val-required="The Keep me informed of property market updates and offers field is required." id="KeepInformed" name="KeepInformed" type="checkbox" value="true" /><input name="KeepInformed" type="hidden" value="false" />
+                Keep me informed of property market updates and offers
+            </label>
+        </div>
+        <div id = "captcha"></div>
+        <p></p>
+        <button type = "submit" class = "btn btn-block btn-success">Submit Enquiry</button>
+</form>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="EnquiryModalForm" role="dialog" class="modal">
+    
+</div>
+
+
+
+
+<footer>
+    <div class="container inner">
+        <div id="subnav" class="row">
+            <div id="sub" class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <h5 class="underline_grey">Navigation</h5>
+                <ul>
+                    <li><a href="/info/contact">Contact us</a></li>
+                    <li><a href="/info/sitemap">Site map</a></li>
+                    <li><a href="/agentdirectory">Agent directory</a></li>
+                    <li><a href="/info/terms">Website T&amp;Cs</a></li>
+                    <li><a href="/info/privacy">Privacy policy</a></li>
+                    
+                </ul>
+            </div>
+            <div id="rent" class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <h5 class="underline_grey">Properties to rent</h5>
+                <ul>
+                    <li><a href="/flats-to-rent/glasgow?term=glasgow&amp;HasPhotos=True">Flats to rent in Glasgow</a></li>
+                    <li><a href="/flats-to-rent/edinburgh?term=edinburgh&amp;HasPhotos=True">Flats to rent in Edinburgh</a></li>
+                    <li><a href="/flats-to-rent/aberdeen?term=aberdeen&amp;HasPhotos=True">Flats to rent in Aberdeen</a></li>
+                    <li><a href="/flats-to-rent/dundee?term=dundee&amp;HasPhotos=True">Flats to rent in Dundee</a></li>
+
+                        <li><a href="/flats-to-rent/cumbernauld?term=Cumbernauld&amp;HasPhotos=True">Flats to rent in Cumbernauld</a></li>
+                        <li><a href="/flats-to-rent/clackmannanshire?term=Clackmannanshire&amp;HasPhotos=True">Flats to rent in Clackmannanshire</a></li>
+                        <li><a href="/flats-to-rent/east%20kilbride?term=East%20Kilbride&amp;HasPhotos=True">Flats to rent in East Kilbride</a></li>
+                        <li><a href="/flats-to-rent/perth?term=Perth&amp;HasPhotos=True">Flats to rent in Perth</a></li>
+                </ul>
+            </div>
+
+            <div id="agent" class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <h5 class="underline_grey">Letting agent directory</h5>
+                <ul>
+                    <li><a href="/agentdirectory?type=location&amp;term=glasgow">Letting agents in Glasgow</a></li>
+                    <li><a href="/agentdirectory?type=location&amp;term=edinburgh">Letting agents in Edinburgh</a></li>
+                    <li><a href="/agentdirectory?type=location&amp;term=aberdeen">Letting agents in Aberdeen</a></li>
+                    <li><a href="/agentdirectory?type=location&amp;term=dundee">Letting agents in Dundee</a></li>
+
+                        <li><a href="/agentdirectory?type=location&amp;term=Cumbernauld">Letting agents in Cumbernauld</a></li>
+                        <li><a href="/agentdirectory?type=location&amp;term=Clackmannanshire">Letting agents in Clackmannanshire</a></li>
+                        <li><a href="/agentdirectory?type=location&amp;term=East%20Kilbride">Letting agents in East Kilbride</a></li>
+                        <li><a href="/agentdirectory?type=location&amp;term=Perth">Letting agents in Perth</a></li>
+
+                </ul>
+            </div>
+
+            <div id="live_prop" class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <h5 class="underline_grey">Learn more about</h5>
+                <ul>
+                    <li><a href="/flats-to-rent/in/scotland">Scotland</a></li>
+                    <li><a href="/student-accommodation">Student accommodation</a></li>
+                    <li><a href="/midmarketrent">Mid Market Rent</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div id="footerBar">
+                    <span class="to_top">
+                        <img src="/content/images/minilogo.png" alt="Lettingweb Logo">
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div id="copyright" class="col-sm-6 col-xs-12 pull-left">
+                <p>&copy; Lettingweb Ltd 2026 | All rights reserved</p>
+            </div>
+
+            <div id="footer_follow" class="col-sm-6 col-xs-12 pull-right">
+                <ul class="follow pull-right">
+                    <li class="fb"><a href="https://www.facebook.com/lettingweb" rel="nofollow"><i class="fa fa-facebook"></i></a></li>
+                    <li class="tw"><a href="https://twitter.com/lettingweb" rel="nofollow"><i class="fa fa-twitter"></i></a></li>
+                    <li class="blog"><a href="http://blog.lettingweb.com" rel="nofollow"><i class="fa fa-wordpress"></i></a></li>
+                    <li class="linkedin"><a href="https://www.linkedin.com/company/lettingweb-ltd/" rel="nofollow"><i class="fa fa-linkedin"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+    
+</footer>
+
+
+    </div>
+
+    
+
+    
+    <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAxAYsKkt8k-5yH2QHqxCE3f7BqaRHmrQ8"></script>
+    <script src="/scripts/mapjs?v=GalYawz-4qX1M7N-5CKZREbRWHLVvlzxf238m_oLatY1"></script>
+
+    <script src="/scripts/panzoom?v=3c4LUYEfBfSpPFKkWiP9i8R0HeaI3GzZy6ko2HkYAWg1"></script>
+
+    <script src="/scripts/easyResponsiveTabs.js"></script>
+    <script type="text/javascript">
+
+    function InitFloorViewZoom() {
+        $('#easyzoom')
+            .wrap('<span style="display:inline-block"></span>')
+            .css('display', 'block')
+            .parent()
+            .zoom({ on: 'click', magnify:0.7});
+        }
+
+        function SelectVideoTab() {
+            $('li[aria-controls="tab_identifier_1_tab_item-1"]').click();
+        }
+
+        $(document).ready(function () {
+            InitFloorViewZoom();
+            //initialize map
+             singlemap('-3.1636', '56.118', 15);
+
+            //initialize Responsivetabs
+            $('#propInfoNav').easyResponsiveTabs({
+                tabidentify: 'tab_identifier_1'
+            });
+
+            //event handlers for when user clicks new tab
+            $('#propInfoNav').on("tabactivate", (function (e, currentTab) {
+
+                switch (currentTab.attributes['aria-controls'].value) {
+                    case "tab_identifier_1_tab_item-1":
+                        LoadGMap();
+                        break;
+                }
+            }));
+
+            //set branding
+            if ("True" == "True")
+            {
+                var headerImgUrl = "";
+                //$('#AgentHeaderBranding').css('background-image', 'url(' + headerImgUrl + ')');
+            }
+            });
+
+        function LoadGMap() {
+            resetmap();
+        }
+
+        function NoLogoError() {
+            $('.AgentLogoContainer').each(function (i, obj) {
+                $(this).html("<h1>Abbey Forth Property Management Ltd</h1>");
+            });
+        }
+    </script>
+    <script type="text/javascript" src="/scripts/jquery.flexslider-min.js"></script>
+    <script>
+        $(function () {
+            // The slider being synced must be initialized first
+            $('#carousel')
+                .flexslider({
+                    animation: "slide",
+                    controlNav: false,
+                    animationLoop: false,
+                    slideshow: false,
+                    itemWidth: 60,
+                    itemMargin: 5,
+                    asNavFor: '#slider'
+                });
+
+            $('#slider')
+                .flexslider({
+                    animation: "slide",
+                    controlNav: false,
+                    animationLoop: false,
+                    slideshow: false,
+                    sync: "#carousel"
+                });
+
+            var iframes = $('.vimeovideo');
+
+            $('.flex-prev').on('click', function () {
+                iframes.each(function () {
+                    $('video').trigger('pause');
+                    var player = $f(this);
+                    player.api('pause');
+                });
+            });
+
+            $('.flex-next').on('click', function () {
+                iframes.each(function () {
+                    $('video').trigger('pause');
+                    var player = $f(this);
+                    player.api('pause');
+                });
+            });
+
+            $('ul.slides li').on('click', function () {
+                iframes.each(function () {
+                    $('video').trigger('pause');
+                    var player = $f(this);
+                    player.api('pause');
+                });
+            });
+        });
+    </script>
+
+
+
+    <script type="text/javascript">
+        adroll_adv_id = "CXSFZH7SDZCUZOABS3RII7";
+        adroll_pix_id = "NA2T46BCYRCWND4XISKDVY";
+        (function () {
+            var oldonload = window.onload;
+            window.onload = function () {
+                __adroll_loaded = true;
+                var scr = document.createElement("script");
+                var host = (("https:" == document.location.protocol) ? "https://s.adroll.com" : "http://a.adroll.com");
+                scr.setAttribute('async', 'true');
+                scr.type = "text/javascript";
+                scr.src = host + "/j/roundtrip.js";
+                ((document.getElementsByTagName('head') || [null])[0] ||
+                    document.getElementsByTagName('script')[0].parentNode).appendChild(scr);
+                if (oldonload) {
+                    oldonload();
+                }
+            };
+        }());
+    </script>
+
+    <!-- Google Code for Tenant Enquiries 2 Conversion Page -->
+    <script type="text/javascript">
+        /* <![CDATA[ */
+        var google_conversion_id = 1070832441;
+        var google_conversion_language = "en";
+        var google_conversion_format = "3";
+        var google_conversion_color = "ffffff";
+        var google_conversion_label = "ON4hCM7DllkQubbO_gM";
+        var google_remarketing_only = false;
+        /* ]]> */
+    </script>
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js"></script>
+
+    <noscript>
+        <div style="display: inline;">
+            <img height="1" width="1" style="border-style: none;" alt="" src="//www.googleadservices.com/pagead/conversion/1070832441/?label=ON4hCM7DllkQubbO_gM&amp;guid=ON&amp;script=0" />
+        </div>
+    </noscript>
+</body>
+</html>
+
+
+
