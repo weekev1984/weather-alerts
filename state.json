@@ -1,17 +1,4 @@
 {
-  "last_written": "2026-12-12T08:01:03.549998+00:00",
-  "seen": {
-    "2923be8cdeb01520": {
-      "first_seen": "2026-12-12T08:01:03.549998+00:00",
-      "title": "Yellow warning of ice affecting Central, Tayside & Fife"
-    },
-    "2e60e85aa83cc7fa": {
-      "first_seen": "2026-12-12T08:01:03.549998+00:00",
-      "title": "Yellow warning of ice affecting Highlands & Eilean Siar"
-    },
-    "ec56cc73ae8266ee": {
-      "first_seen": "2026-12-12T08:01:03.549998+00:00",
-      "title": "Yellow warning of ice affecting Grampian"
-    }
-  }
+  "last_written": "2026-12-12T11:01:05.674693+00:00",
+  "seen": {}
 }
