@@ -1,17 +1,4 @@
 {
-  "last_written": "2026-12-25T11:01:14.071074+00:00",
-  "seen": {
-    "2b538c39a73d41f6": {
-      "first_seen": "2026-12-25T11:01:14.071074+00:00",
-      "title": "Yellow warning of rain affecting Dumfries, Galloway, Lothian & Borders"
-    },
-    "5ec4b40584f76800": {
-      "first_seen": "2026-12-25T11:01:14.071074+00:00",
-      "title": "Yellow warning of rain affecting Strathclyde"
-    },
-    "a246b3f2b1120d23": {
-      "first_seen": "2026-12-25T11:01:14.071074+00:00",
-      "title": "Yellow warning of rain affecting Central, Tayside & Fife"
-    }
-  }
+  "last_written": "2026-12-26T15:01:13.763791+00:00",
+  "seen": {}
 }
