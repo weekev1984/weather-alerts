@@ -1,9 +1,17 @@
 {
-  "last_written": "2026-12-29T10:01:13.081776+00:00",
+  "last_written": "2026-12-30T12:01:14.770559+00:00",
   "seen": {
     "2ddaf105ae718dbe": {
       "first_seen": "2026-12-29T10:01:13.081776+00:00",
       "title": "Yellow warning of snow, ice affecting Dumfries, Galloway, Lothian & Borders"
+    },
+    "2e2614b0cbaa31da": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow affecting East of England"
+    },
+    "31d17e6761be0b7f": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of wind affecting South West England"
     },
     "32a1649c2b02fc5c": {
       "first_seen": "2026-12-29T10:01:13.081776+00:00",
@@ -13,13 +21,53 @@
       "first_seen": "2026-12-29T10:01:13.081776+00:00",
       "title": "Yellow warning of snow, ice affecting Strathclyde"
     },
+    "38fd2c25fd1047b6": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow, ice affecting Yorkshire & Humber"
+    },
+    "6a9a7e0d1044cf8d": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow, ice affecting Orkney & Shetland"
+    },
     "6ff64eb99562b2c4": {
       "first_seen": "2026-12-29T10:01:13.081776+00:00",
       "title": "Yellow warning of snow, ice affecting Highlands & Eilean Siar"
     },
+    "7ab645e830f5ce35": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow affecting Wales"
+    },
     "81dfaf9da09240fc": {
       "first_seen": "2026-12-29T10:01:13.081776+00:00",
       "title": "Yellow warning of snow, ice affecting Central, Tayside & Fife"
+    },
+    "97f578f8b3500278": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow, ice affecting North West England"
+    },
+    "9a2edaf5de55e658": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow affecting London & South East England"
+    },
+    "9c476d67fc235ff8": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow, ice affecting North East England"
+    },
+    "9c7c5e35946063a9": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow, ice affecting East Midlands"
+    },
+    "9c8c48c273c24675": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow affecting South West England"
+    },
+    "e8d347fd9ad701c3": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow affecting East Midlands"
+    },
+    "ed5daea1ec82c3ce": {
+      "first_seen": "2026-12-30T12:01:14.770559+00:00",
+      "title": "Yellow warning of snow affecting West Midlands"
     }
   }
 }
