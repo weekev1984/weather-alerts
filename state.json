@@ -1,5 +1,5 @@
 {
-  "last_written": "2026-12-31T10:01:24.035623+00:00",
+  "last_written": "2026-12-31T13:01:18.671117+00:00",
   "seen": {
     "12f60aecf324b179": {
       "first_seen": "2026-12-31T10:01:24.035623+00:00",
@@ -21,21 +21,9 @@
       "first_seen": "2026-12-30T12:01:14.770559+00:00",
       "title": "Yellow warning of wind affecting South West England"
     },
-    "34215786ef70a62b": {
-      "first_seen": "2026-12-31T01:01:14.222982+00:00",
-      "title": "Yellow warning of snow, ice affecting Strathclyde"
-    },
-    "38fd2c25fd1047b6": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow, ice affecting Yorkshire & Humber"
-    },
     "40247c0332beb2b0": {
       "first_seen": "2026-12-31T10:01:24.035623+00:00",
       "title": "Yellow warning of ice affecting Grampian"
-    },
-    "413301b38f4dafb4": {
-      "first_seen": "2026-12-31T01:01:14.222982+00:00",
-      "title": "Yellow warning of snow, ice affecting Highlands & Eilean Siar"
     },
     "581673c0ebd82731": {
       "first_seen": "2026-12-31T10:01:24.035623+00:00",
@@ -44,10 +32,6 @@
     "68aed828f5593164": {
       "first_seen": "2026-12-31T10:01:24.035623+00:00",
       "title": "Yellow warning of ice affecting Strathclyde"
-    },
-    "6a9a7e0d1044cf8d": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow, ice affecting Orkney & Shetland"
     },
     "780d122d21dc9b85": {
       "first_seen": "2026-12-31T10:01:24.035623+00:00",
@@ -61,33 +45,13 @@
       "first_seen": "2026-12-31T10:01:24.035623+00:00",
       "title": "Yellow warning of ice affecting West Midlands"
     },
-    "976bda96762a2bed": {
-      "first_seen": "2026-12-31T01:01:14.222982+00:00",
-      "title": "Yellow warning of snow, ice affecting Central, Tayside & Fife"
-    },
-    "97f578f8b3500278": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow, ice affecting North West England"
-    },
     "9a2edaf5de55e658": {
       "first_seen": "2026-12-30T12:01:14.770559+00:00",
       "title": "Yellow warning of snow affecting London & South East England"
     },
-    "9c476d67fc235ff8": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow, ice affecting North East England"
-    },
-    "9c7c5e35946063a9": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow, ice affecting East Midlands"
-    },
     "9c8c48c273c24675": {
       "first_seen": "2026-12-30T12:01:14.770559+00:00",
       "title": "Yellow warning of snow affecting South West England"
-    },
-    "ad2c5c0f6019784a": {
-      "first_seen": "2026-12-31T01:01:14.222982+00:00",
-      "title": "Yellow warning of snow, ice affecting Grampian"
     },
     "b8f97f2f253a4d3c": {
       "first_seen": "2026-12-31T10:01:24.035623+00:00",
@@ -96,10 +60,6 @@
     "ce3c5b85d53f7c47": {
       "first_seen": "2026-12-31T10:01:24.035623+00:00",
       "title": "Yellow warning of ice affecting Central, Tayside & Fife"
-    },
-    "cf2439543f1fcc51": {
-      "first_seen": "2026-12-31T01:01:14.222982+00:00",
-      "title": "Yellow warning of snow, ice affecting Dumfries, Galloway, Lothian & Borders"
     },
     "e52f391c7fa1f145": {
       "first_seen": "2026-12-31T10:01:24.035623+00:00",
