@@ -1,5 +1,5 @@
 {
-  "last_written": "2027-01-01T13:01:14.591444+00:00",
+  "last_written": "2027-01-01T16:01:30.774016+00:00",
   "seen": {
     "0111e2b5bd32abef": {
       "first_seen": "2027-01-01T12:01:09.138114+00:00",
@@ -12,10 +12,6 @@
     "16d29d925794d562": {
       "first_seen": "2027-01-01T12:01:09.138114+00:00",
       "title": "Yellow warning of ice affecting West Midlands"
-    },
-    "2e2614b0cbaa31da": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow affecting East of England"
     },
     "34b328bff12bb67e": {
       "first_seen": "2027-01-01T12:01:09.138114+00:00",
@@ -41,18 +37,6 @@
       "first_seen": "2027-01-01T12:01:09.138114+00:00",
       "title": "Yellow warning of ice affecting East of England"
     },
-    "7ab645e830f5ce35": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow affecting Wales"
-    },
-    "9a2edaf5de55e658": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow affecting London & South East England"
-    },
-    "9c8c48c273c24675": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow affecting South West England"
-    },
     "aac5f81e387f48f4": {
       "first_seen": "2027-01-01T12:01:09.138114+00:00",
       "title": "Yellow warning of ice affecting East Midlands"
@@ -68,14 +52,6 @@
     "e6e047be1b4a12db": {
       "first_seen": "2027-01-01T12:01:09.138114+00:00",
       "title": "Yellow warning of ice affecting Orkney & Shetland"
-    },
-    "e8d347fd9ad701c3": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow affecting East Midlands"
-    },
-    "ed5daea1ec82c3ce": {
-      "first_seen": "2026-12-30T12:01:14.770559+00:00",
-      "title": "Yellow warning of snow affecting West Midlands"
     },
     "f0e2f79c6821fb13": {
       "first_seen": "2027-01-01T12:01:09.138114+00:00",
